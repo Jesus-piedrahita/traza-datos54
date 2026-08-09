@@ -81,6 +81,32 @@ Toda explicación de **arquitectura, estructura de carpetas, flujos de datos o r
 - Un diagrama desactualizado es un bug de documentación: se actualiza en el mismo commit que cambia la estructura.
 - La regla 4 es el ejemplo de referencia: trae su propio diagrama.
 
+### 6. Implementación por capas (OBLIGATORIO)
+
+Toda creación o modificación funcional DEBE ejecutarse por capas puntuales, en orden, para evitar bloqueos del proceso.
+
+**Las capas (de adentro hacia afuera):**
+
+1. **Datos** — tipos, constantes y funciones puras (utils).
+2. **Lógica** — hooks y servicios que usan la capa de datos.
+3. **Presentación** — componentes que consumen los hooks.
+4. **Enrutado** — pantallas en `app/` que componen los componentes.
+
+**Reglas del proceso:**
+
+- Se completa y verifica una capa ANTES de empezar la siguiente (una capa no existe hasta que compila con `npx tsc --noEmit` y pasa lint).
+- Prohibido escribir todas las capas a la vez: un cambio que toca 4 capas sin verificación intermedia es exactamente el bloqueo que esta regla previene.
+- Si una capa revela un error en una capa anterior, se regresa a ESA capa, se corrige y se re-verifica — no se "parchea" desde la capa actual.
+- Una modificación que solo toca una capa (ej. ajustar un util) no necesita recorrer las demás.
+
+```mermaid
+flowchart LR
+    D["1. Datos<br/>tipos · constantes · utils"] --> L["2. Lógica<br/>hooks · servicios"]
+    L --> P["3. Presentación<br/>componentes"]
+    P --> R["4. Enrutado<br/>app/"]
+    R -. "error en capa anterior:<br/>regresar y corregir allí" .-> D
+```
+
 ## Flags del stack que cambian cómo escribes código
 
 Todas en `app.json`:
