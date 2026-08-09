@@ -12,6 +12,7 @@ Actualizado: 2026-08-09
 
 ## Skills del proyecto
 
+<!-- skills:tabla:start -->
 | Skill | Descripción | URL |
 |-----------|-------------|-----|
 | `accessibility` | Auditoría y mejora de accesibilidad (WCAG 2.2) | [SKILL.md](./.agents/skills/accessibility/SKILL.md) |
@@ -32,6 +33,7 @@ Actualizado: 2026-08-09
 | `typescript-advanced-types` | Tipos avanzados: generics, utility types, template literals | [SKILL.md](./.agents/skills/typescript-advanced-types/SKILL.md) |
 | `upgrading-expo` | Guías para actualizar SDK de Expo y arreglar deps | [SKILL.md](./.agents/skills/upgrading-expo/SKILL.md) |
 | `use-dom` | Componentes DOM de Expo (web → nativo) | [SKILL.md](./.agents/skills/use-dom/SKILL.md) |
+<!-- skills:tabla:end -->
 
 ## Protocolo de carga
 
