@@ -128,6 +128,65 @@ El código lo escribe la IA; los tests son la validación del mantenedor. La ló
 - Runner: `jest-expo`. Comando: `npm test`.
 - Tests que prueban lo obvio (`expect(1+1).toBe(2)`) o que reimplementan la función en el test no cuentan: el test debe probar COMPORTAMIENTO contra la especificación de `docs/spec.md`.
 
+### 8. Uso de skills del proyecto
+
+El proyecto tiene sus propias skills en `.agents/skills/` (18 skills: Expo, React, arquitectura, accesibilidad, data fetching, etc.). Antes de ejecutar una tarea que coincida con una de ellas, SE DEBE leer su `SKILL.md` correspondiente.
+
+- Las skills del proyecto se listan en `.atl/skill-registry.md` con su ubicación exacta y descripción (regla 5: ese archivo ES la referencia estructural).
+- Solo se usan las skills de scope **project** (`.agents/skills/`). Las de otros proyectos (ej. `almacen-*` de almacenTienda) NO aplican aquí.
+- Si ninguna skill coincide con la tarea, se procede sin inyección (`skill_resolution: none`).
+
+## Auto-invoke Skills
+
+Al realizar estas acciones, SIEMPRE invocar la habilidad correspondiente PRIMERO (leer su `SKILL.md`):
+
+| Tipo de Acción | Habilidad a Invocar |
+|----------------|---------------------|
+| Escribir componentes React Native / UI nativa | `building-native-ui` |
+| Crear pantallas, navegación o estilos con Expo Router | `building-native-ui` |
+| Componer componentes (compound, slots, children) | `composition-patterns` |
+| Escribir tipos avanzados (generics, utility types) | `typescript-advanced-types` |
+| Diseñar interfaces UI de alta calidad | `frontend-design` |
+| Diseñar apps móviles (flujo, pantallas, Sleek) | `design-mobile-apps` |
+| Data fetching / llamadas de red / offline | `native-data-fetching` |
+| Optimizar rendimiento React/RN | `react-best-practices` |
+| Auditar o mejorar accesibilidad | `accessibility` |
+| Crear rutas API (EAS Hosting) | `expo-api-routes` |
+| Workflows CI/CD con EAS | `expo-cicd-workflows` |
+| Desplegar a App Store / Play Store / web | `expo-deployment` |
+| Builds y distribución de development clients | `expo-dev-client` |
+| Configurar Tailwind CSS v4 en Expo | `expo-tailwind-setup` |
+| SEO (web) | `seo` |
+| Migrar código web a nativo | `use-dom` |
+| Backend Node.js (si llega a existir) | `nodejs-backend-patterns` |
+| Decisiones de arquitectura Node.js | `nodejs-best-practices` |
+| Actualizar SDK de Expo / arreglar dependencias | `upgrading-expo` |
+| Escribir tests de lógica de negocio | Sin skill dedicada — aplicar regla 7 (jest-expo) |
+| Validar schemas / lógica de datos | Sin skill dedicada — aplicar regla 3 y 7 (funciones puras + zod + tests) |
+
+## Skills del proyecto (referencia rápida)
+
+| Skill | Descripción | URL |
+|-----------|-------------|-----|
+| `accessibility` | Auditoría y mejora de accesibilidad (WCAG 2.2) | [SKILL.md](./.agents/skills/accessibility/SKILL.md) |
+| `building-native-ui` | Guía completa de UI nativa con Expo Router | [SKILL.md](./.agents/skills/building-native-ui/SKILL.md) |
+| `composition-patterns` | Patrones de composición React (compound components) | [SKILL.md](./.agents/skills/composition-patterns/SKILL.md) |
+| `design-mobile-apps` | Diseño de apps móviles y proyectos Sleek | [SKILL.md](./.agents/skills/design-mobile-apps/SKILL.md) |
+| `expo-api-routes` | Rutas API en Expo Router con EAS Hosting | [SKILL.md](./.agents/skills/expo-api-routes/SKILL.md) |
+| `expo-cicd-workflows` | Workflows CI/CD con EAS en YAML | [SKILL.md](./.agents/skills/expo-cicd-workflows/SKILL.md) |
+| `expo-deployment` | Despliegue a App Store, Play Store y web | [SKILL.md](./.agents/skills/expo-deployment/SKILL.md) |
+| `expo-dev-client` | Builds y distribución de development clients | [SKILL.md](./.agents/skills/expo-dev-client/SKILL.md) |
+| `expo-tailwind-setup` | Tailwind CSS v4 en Expo (NativeWind v5) | [SKILL.md](./.agents/skills/expo-tailwind-setup/SKILL.md) |
+| `frontend-design` | Interfaces frontend con diseño de alta calidad | [SKILL.md](./.agents/skills/frontend-design/SKILL.md) |
+| `native-data-fetching` | Data fetching: fetch, React Query, SWR, offline | [SKILL.md](./.agents/skills/native-data-fetching/SKILL.md) |
+| `nodejs-backend-patterns` | Backends Node.js: middleware, auth, APIs | [SKILL.md](./.agents/skills/nodejs-backend-patterns/SKILL.md) |
+| `nodejs-best-practices` | Principios y decisiones de arquitectura Node.js | [SKILL.md](./.agents/skills/nodejs-best-practices/SKILL.md) |
+| `react-best-practices` | Optimización de rendimiento React/Next.js (Vercel) | [SKILL.md](./.agents/skills/react-best-practices/SKILL.md) |
+| `seo` | Optimización para motores de búsqueda | [SKILL.md](./.agents/skills/seo/SKILL.md) |
+| `typescript-advanced-types` | Tipos avanzados: generics, utility types, template literals | [SKILL.md](./.agents/skills/typescript-advanced-types/SKILL.md) |
+| `upgrading-expo` | Guías para actualizar SDK de Expo y arreglar deps | [SKILL.md](./.agents/skills/upgrading-expo/SKILL.md) |
+| `use-dom` | Componentes DOM de Expo (web → nativo) | [SKILL.md](./.agents/skills/use-dom/SKILL.md) |
+
 ## Flags del stack que cambian cómo escribes código
 
 Todas en `app.json`:
