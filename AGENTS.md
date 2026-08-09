@@ -107,6 +107,27 @@ flowchart LR
     R -. "error en capa anterior:<br/>regresar y corregir allí" .-> D
 ```
 
+### 7. Tests obligatorios para lógica de negocio
+
+El código lo escribe la IA; los tests son la validación del mantenedor. La lógica de negocio SIN tests es código no verificado — y código no verificado no está terminado.
+
+**Qué exige test (obligatorio):**
+
+- Toda función pura de negocio: cálculos de dinero, balances, agrupaciones por fecha/mes, distribución por categoría, validaciones con zod, transformaciones.
+- Toda decisión de negocio dentro de hooks o servicios (la parte pura y extraíble).
+
+**Qué NO exige test:**
+
+- Componentes de presentación y pantallas — se verifican con lint + `tsc` + correr la app.
+
+**Reglas del test:**
+
+- Cada función de negocio cubre como MÍNIMO: caso feliz, caso borde (cero, vacío, valores extremos) y caso de error esperado.
+- El test vive junto al archivo que prueba: `utils/fechas.ts` → `utils/fechas.test.ts`. En features: `features/<dominio>/utils/`.
+- Los tests se escriben en la MISMA capa de la regla 6: la capa de Datos o Lógica no se da por terminada hasta que `npm test` pasa.
+- Runner: `jest-expo`. Comando: `npm test`.
+- Tests que prueban lo obvio (`expect(1+1).toBe(2)`) o que reimplementan la función en el test no cuentan: el test debe probar COMPORTAMIENTO contra la especificación de `docs/spec.md`.
+
 ## Flags del stack que cambian cómo escribes código
 
 Todas en `app.json`:
@@ -134,10 +155,10 @@ Todas en `app.json`:
 - `npm start` → `expo start` (servidor de desarrollo). `npm run android|ios|web` para apuntar a una plataforma.
 - `npm run lint` → ejecuta `expo lint` (no `eslint` directo). Usa este comando; no invoques `eslint .` directamente.
 - Verificación de tipos: `npx tsc --noEmit` (no existe script npm para ello).
-- **No hay test runner configurado** (ni Jest ni Vitest). Verifica con lint + tsc + ejecutando la app. No afirmes haber "corrido los tests".
+- Tests: `npm test` → ejecuta `jest` con preset `jest-expo`. Obligatorio para lógica de negocio (regla 7).
 - **`npm run reset-project` es destructivo** — mueve el `app/` actual a `app-example/` y vacía `app/`. Nunca lo ejecutes salvo que se pida explícitamente.
 
 ## Gotchas
 
 - `.expo/types/` y `expo-env.d.ts` están en gitignore pero son requeridos por `tsconfig.json`. Se regeneran con `npx expo start`. Si `tsc` no encuentra los tipos de rutas, inicia el dev server una vez.
-- No hay CI, ni codegen, ni archivos de entorno, ni backend. Si una tarea asume que alguno existe, confirma antes de añadirlo. (Excepción: el hook `pre-commit` de gga SÍ está activo — ver "Reglas obligatorias del proyecto".)
+- No hay CI, ni codegen, ni archivos de entorno, ni backend. Si una tarea asume que alguno existe, confirma antes de añadirlo. (Excepciones: el hook `pre-commit` de gga SÍ está activo y jest-expo SÍ está configurado para lógica de negocio — ver "Reglas obligatorias del proyecto".)
