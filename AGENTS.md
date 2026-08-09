@@ -135,6 +135,7 @@ El proyecto tiene sus propias skills en `.agents/skills/` (18 skills: Expo, Reac
 - Las skills del proyecto se listan en `.atl/skill-registry.md` con su ubicación exacta y descripción (regla 5: ese archivo ES la referencia estructural).
 - Solo se usan las skills de scope **project** (`.agents/skills/`). Las de otros proyectos (ej. `almacen-*` de almacenTienda) NO aplican aquí.
 - Si ninguna skill coincide con la tarea, se procede sin inyección (`skill_resolution: none`).
+- **Sincronización**: al instalar o quitar skills, ejecutar `scripts/sync-skills.sh --apply` (modo check sin `--apply` solo reporta). El script añade skills nuevas a `.atl/skill-registry.md` y a la tabla de referencia de este AGENTS.md, preservando las descripciones curadas, y actualiza el fingerprint del cache para que `gentle-ai skill-registry refresh` NO regenere el registro con skills globales de otros proyectos. **Prohibido** usar `gentle-ai skill-registry refresh` en este proyecto. La sección "Auto-invoke Skills" se actualiza a mano (mapeos con criterio humano).
 
 ## Auto-invoke Skills
 
@@ -166,6 +167,7 @@ Al realizar estas acciones, SIEMPRE invocar la habilidad correspondiente PRIMERO
 
 ## Skills del proyecto (referencia rápida)
 
+<!-- skills:tabla:start -->
 | Skill | Descripción | URL |
 |-----------|-------------|-----|
 | `accessibility` | Auditoría y mejora de accesibilidad (WCAG 2.2) | [SKILL.md](./.agents/skills/accessibility/SKILL.md) |
@@ -186,6 +188,7 @@ Al realizar estas acciones, SIEMPRE invocar la habilidad correspondiente PRIMERO
 | `typescript-advanced-types` | Tipos avanzados: generics, utility types, template literals | [SKILL.md](./.agents/skills/typescript-advanced-types/SKILL.md) |
 | `upgrading-expo` | Guías para actualizar SDK de Expo y arreglar deps | [SKILL.md](./.agents/skills/upgrading-expo/SKILL.md) |
 | `use-dom` | Componentes DOM de Expo (web → nativo) | [SKILL.md](./.agents/skills/use-dom/SKILL.md) |
+<!-- skills:tabla:end -->
 
 ## Flags del stack que cambian cómo escribes código
 
